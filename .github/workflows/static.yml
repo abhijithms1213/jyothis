@@ -29,15 +29,21 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      # 1. Checkout repository
+      - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Setup Pages
+
+      # 2. Configure GitHub Pages
+      - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+
+      # 3. Upload website files
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v4
         with:
-          # Upload entire repository
           path: '.'
+
+      # 4. Deploy website
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
